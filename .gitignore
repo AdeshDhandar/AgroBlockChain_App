@@ -1,0 +1,13 @@
+*.class
+bin/
+.mvn/
+target/
+*.jar
+.settings/
+.project
+.classpath
+.gitattributes
+credentials.json
+StoredCredential
+**/tokens/
+**/credentials.json

@@ -1,0 +1,19 @@
+DELIMITER $$
+CREATE  PROCEDURE `insertTrans`(in userid1 varchar(200),in prodid1 integer,in prodName1 varchar(200), in price1 double,
+in selleruid1 varchar(200),in sellernm1 varchar(200), in dt1 varchar(30), in tm1 varchar(200) )
+begin
+declare mxid integer;
+declare prevHash1 text;
+IF EXISTS (select thash from transactions where   transid=(select max(transid) from transactions))
+ Then
+  set prevHash1=(select thash from transactions where  transid=(select max(transid) from transactions));
+else
+set prevHash1='NA';  
+END if;
+set mxid=(select ifnull(max(transid),1000) from transactions);
+set mxid=mxid+1;
+insert into transactions values(mxid,SHA2(mxid,256),prevHash1,aes_encrypt(userid1,mxid),prodid1,aes_encrypt(prodName1,mxid),price1
+,aes_encrypt(selleruid1,mxid),aes_encrypt(sellernm1,mxid),dt1,tm1);
+select mxid as transid;
+end$$
+DELIMITER ;
